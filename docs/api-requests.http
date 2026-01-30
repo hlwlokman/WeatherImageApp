@@ -1,0 +1,64 @@
+### Weather Image API Documentation
+### Replace YOUR_FUNCTION_URL with your actual Azure Function URL
+
+@baseUrl = YOUR_FUNCTION_URL
+
+### 1. Start a new image job
+# This creates a job that will generate 50 weather images
+POST {{baseUrl}}/api/StartImageJob
+Content-Type: application/json
+
+###
+
+### 2. Check job status
+# Replace JOB_ID with the jobId from the previous response
+GET {{baseUrl}}/api/GetJobStatus?jobId=JOB_ID
+
+###
+
+### 3. Get all generated images
+# Replace JOB_ID with the jobId
+# Only works when status is "Completed"
+GET {{baseUrl}}/api/GetJobImages?jobId=JOB_ID
+
+###
+
+### Example Flow:
+### 
+### 1. Call StartImageJob - You get back a jobId
+### 2. Wait 2-3 minutes
+### 3. Call GetJobStatus with the jobId - Check if completed
+### 4. Call GetJobImages with the jobId - Get list of image URLs
+### 5. Open image URLs in browser to see the weather images
+###
+
+### Response Examples:
+
+### StartImageJob Response:
+# {
+#   "jobId": "abc-123-def-456",
+#   "message": "Job started successfully",
+#   "statusUrl": "/api/GetJobStatus?jobId=abc-123-def-456",
+#   "imagesUrl": "/api/GetJobImages?jobId=abc-123-def-456"
+# }
+
+### GetJobStatus Response:
+# {
+#   "jobId": "abc-123-def-456",
+#   "status": "Processing",
+#   "completed": 25,
+#   "total": 50,
+#   "updatedAt": "2024-01-24T10:30:00Z"
+# }
+
+### GetJobImages Response:
+# {
+#   "jobId": "abc-123-def-456",
+#   "status": "Completed",
+#   "imageCount": 50,
+#   "images": [
+#     "https://yourapp.blob.core.windows.net/weather-images/abc-123-def-456/0.jpg",
+#     "https://yourapp.blob.core.windows.net/weather-images/abc-123-def-456/1.jpg",
+#     ...
+#   ]
+# }
